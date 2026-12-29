@@ -855,7 +855,7 @@ body.modal-open {
 
 @media (max-width: 768px) {
   .photo-banner { min-height: 600px; min-height: clamp(540px, 82svh, 740px); padding-bottom: 2rem; }
-  .photo-banner.poster { min-height: 660px; }
+  .photo-banner.poster { min-height: 770px; }
   .banner-art { top: 60px; }
   .banner-art::after { background: linear-gradient(to top, rgba(0,0,0,.7), transparent 60%); }
   .banner-photo { width: 100%; object-position: var(--phone); }
