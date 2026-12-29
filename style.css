@@ -392,7 +392,7 @@ a, button {
 .filter-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-ash); padding: 0.5rem 1.25rem; border-radius: 999px; cursor: pointer; font-family: inherit; font-weight: 500; transition: var(--transition); }
 .filter-btn:hover, .filter-btn.active { background: var(--gold-lyre); color: #000; border-color: var(--gold-lyre); }
 
-.committee-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+.committee-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem; }
 .committee-cta { display: flex; width: fit-content; margin: 0 auto 2.5rem; }
 .committees-section .section-header { margin-bottom: 2.5rem; }
 .committees-section .filter-group { margin-bottom: 2rem; }
@@ -598,7 +598,7 @@ a, button {
 
 .apply-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 2rem;
   max-width: 900px;
   margin: 4rem auto 0;
@@ -805,7 +805,7 @@ body.modal-open {
   align-items: flex-end;
 }
 
-.banner-art { position: absolute; inset: 76px 0 0; overflow: hidden; }
+.banner-art { position: absolute; inset: 0; overflow: hidden; }
 .banner-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, rgba(0,0,0,.82), rgba(0,0,0,.36) 38%, transparent 62%); }
 
 .banner-photo {
@@ -842,7 +842,7 @@ body.modal-open {
 
 .poster .banner-photo {
   z-index: 1;
-  top: 32px;
+  top: 108px;
   right: max(48px, calc(50vw - 560px));
   width: clamp(320px, 31vw, 430px);
   height: auto;
@@ -855,12 +855,11 @@ body.modal-open {
 
 @media (max-width: 768px) {
   .photo-banner { min-height: 600px; min-height: clamp(540px, 82svh, 740px); padding-bottom: 2rem; }
-  .photo-banner.poster { min-height: 770px; }
-  .banner-art { top: 60px; }
+  .photo-banner.poster { min-height: 715px; }
   .banner-art::after { background: linear-gradient(to top, rgba(0,0,0,.7), transparent 60%); }
   .banner-photo { width: 100%; object-position: var(--phone); }
   .narrow .banner-photo { -webkit-mask-image: var(--melt); mask-image: var(--melt); }
-  .poster .banner-photo { top: 24px; right: auto; left: 50%; width: min(76vw, 330px); margin-left: calc(min(76vw, 330px) / -2); }
+  .poster .banner-photo { top: 84px; right: auto; left: 50%; width: min(76vw, 330px); margin-left: calc(min(76vw, 330px) / -2); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -874,3 +873,105 @@ body.modal-open {
 @keyframes banner-settle { from { opacity: 0; transform: scale(1.06); } }
 @keyframes poster-settle { from { opacity: 0; transform: translateY(24px) rotate(5deg); } }
 @keyframes banner-sink { to { opacity: .25; transform: translateY(12%); } }
+
+/* Hidden for now: take the hidden attribute off in the HTML to bring an item back */
+[hidden] { display: none !important; }
+
+/* Lyre beside the site name (the icon set has no harp) */
+.brand-logo .ph-harp {
+  flex: none;
+  width: 1.1em;
+  height: 1.28em;
+  background: currentColor;
+  -webkit-mask: url(images/lyre.svg) center / contain no-repeat;
+  mask: url(images/lyre.svg) center / contain no-repeat;
+}
+
+/* Doors close quickly when a link is pressed */
+.page-transition.is-visible .transition-door { transition-duration: 350ms; }
+.page-transition.is-visible .transition-lyre { transition-duration: 180ms, 300ms; transition-delay: 80ms; }
+
+/* Committee name and topic, one line each */
+.committee-heading { font-size: clamp(2.1rem, 6vw, 4.5rem); line-height: 1.12; }
+.committee-heading span { display: block; width: fit-content; text-wrap: balance; }
+.committee-heading .gradient-text { font-size: 0.86em; }
+
+@media (max-width: 768px) {
+  .committee-heading { font-size: clamp(2.1rem, 10.5vw, 3.25rem); }
+  .committee-heading .gradient-text { font-size: 0.78em; }
+}
+
+@media (max-width: 480px) {
+  .photo-banner + .section-padding .glass-panel,
+  .venue-panel { padding: 1.5rem !important; }
+}
+
+/* =========================================
+   GLASS: header, phone menu, panels, buttons
+========================================= */
+:root {
+  --glass-line: rgba(255, 255, 255, 0.13);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --glass-sheen: linear-gradient(140deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 32%, rgba(255, 255, 255, 0.015) 62%, rgba(212, 175, 55, 0.07) 100%);
+}
+
+/* The glass sits on a layer of its own, so the phone menu inside the header can blur too */
+.navbar { background: none; border-bottom: 0; }
+.navbar.scrolled { border-bottom: 0; }
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02)), rgba(0, 0, 0, 0.56);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--glass-shine);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  transition: background-color 0.3s ease;
+}
+.navbar.scrolled::before { background-color: rgba(0, 0, 0, 0.64); }
+.navbar:has(~ .photo-banner) .nav-link { color: var(--text-marble); }
+.navbar:has(~ .photo-banner) .nav-link:hover { color: var(--gold-lyre); }
+
+.glass-panel,
+.committee-card,
+.mythos-img-wrapper {
+  background: var(--glass-sheen), rgba(18, 17, 21, 0.4);
+  border-color: var(--glass-line);
+  box-shadow: var(--glass-shine), 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.committee-card:hover { border-color: var(--gold-lyre); }
+
+.btn-primary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.18); }
+.btn-glass,
+.btn-outline {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+  box-shadow: var(--glass-shine);
+}
+.btn-glass { border-color: rgba(255, 255, 255, 0.16); }
+.btn-glass:hover,
+.btn-outline:hover { background: linear-gradient(to bottom, rgba(212, 175, 55, 0.24), rgba(212, 175, 55, 0.1)); }
+
+@media (max-width: 768px) {
+  .nav-links {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)), rgba(0, 0, 0, 0.55);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+  }
+  .nav-links .nav-link { color: var(--text-marble); }
+}
+
+/* Solid colours where blur is missing or the visitor asked for less transparency */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .navbar::before { background: rgba(0, 0, 0, 0.92); }
+  @media (max-width: 768px) { .nav-links { background: rgba(0, 0, 0, 0.95); } }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .navbar::before { background: #0a0a0a; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass-panel, .committee-card, .mythos-img-wrapper { background: #0d0c0f; }
+}
+@media (prefers-reduced-transparency: reduce) and (max-width: 768px) {
+  .nav-links { background: #0a0a0a; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

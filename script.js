@@ -215,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
         event.preventDefault();
         pageTransition.classList.remove('is-hidden');
         pageTransition.classList.add('is-visible');
-        setTimeout(() => { window.location.href = destination.href; }, 1000);
+        setTimeout(() => { window.location.href = destination.href; }, 400);
     });
     
     const navbar = document.getElementById('navbar');
