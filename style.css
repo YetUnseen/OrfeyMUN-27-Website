@@ -791,3 +791,86 @@ html {
 body.modal-open {
     overflow: hidden;
 }
+
+/* =========================================
+   COMMITTEE PHOTO BANNERS
+========================================= */
+.photo-banner {
+  --tone: grayscale(0.85) sepia(0.3) contrast(1.08);
+  --melt: linear-gradient(to bottom, #000 0%, #000 36%, rgba(0,0,0,.93) 46%, rgba(0,0,0,.78) 57%, rgba(0,0,0,.54) 68%, rgba(0,0,0,.3) 79%, rgba(0,0,0,.11) 90%, transparent 100%);
+  min-height: 760px;
+  min-height: clamp(620px, 88svh, 900px);
+  padding-top: 8rem;
+  padding-bottom: 4rem;
+  align-items: flex-end;
+}
+
+.banner-art { position: absolute; inset: 76px 0 0; overflow: hidden; }
+.banner-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, rgba(0,0,0,.82), rgba(0,0,0,.36) 38%, transparent 62%); }
+
+.banner-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(100%, var(--max, 100%));
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--wide);
+  filter: var(--tone) brightness(.92);
+  -webkit-mask-image: var(--melt);
+  mask-image: var(--melt);
+}
+
+.banner-backdrop {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 110%;
+  object-fit: cover;
+  filter: var(--tone) blur(36px) brightness(.42);
+  -webkit-mask-image: var(--melt);
+  mask-image: var(--melt);
+}
+
+.narrow .banner-photo {
+  -webkit-mask-image: var(--melt), linear-gradient(to right, transparent, #000 34%);
+  mask-image: var(--melt), linear-gradient(to right, transparent, #000 34%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.poster .banner-photo {
+  z-index: 1;
+  top: 32px;
+  right: max(48px, calc(50vw - 560px));
+  width: clamp(320px, 31vw, 430px);
+  height: auto;
+  transform: rotate(2deg);
+  filter: var(--tone) contrast(1.08) brightness(1.22);
+}
+
+.photo-credit { margin-top: 2rem; color: var(--text-ash); font-size: 0.85rem; }
+.photo-credit a { color: inherit; }
+
+@media (max-width: 768px) {
+  .photo-banner { min-height: 600px; min-height: clamp(540px, 82svh, 740px); padding-bottom: 2rem; }
+  .photo-banner.poster { min-height: 660px; }
+  .banner-art { top: 60px; }
+  .banner-art::after { background: linear-gradient(to top, rgba(0,0,0,.7), transparent 60%); }
+  .banner-photo { width: 100%; object-position: var(--phone); }
+  .narrow .banner-photo { -webkit-mask-image: var(--melt); mask-image: var(--melt); }
+  .poster .banner-photo { top: 24px; right: auto; left: 50%; width: min(76vw, 330px); margin-left: calc(min(76vw, 330px) / -2); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .banner-photo { animation: banner-settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .poster .banner-photo { animation-name: poster-settle; }
+  @supports (animation-timeline: scroll()) {
+    .banner-art { animation: banner-sink linear both; animation-timeline: scroll(); animation-range: 0 80vh; }
+  }
+}
+
+@keyframes banner-settle { from { opacity: 0; transform: scale(1.06); } }
+@keyframes poster-settle { from { opacity: 0; transform: translateY(24px) rotate(5deg); } }
+@keyframes banner-sink { to { opacity: .25; transform: translateY(12%); } }
